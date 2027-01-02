@@ -43,7 +43,7 @@ bash scripts/build.sh --shortcut
 
 ## 아직 안 되는 것
 
-- 하룻밤(약 8시간) 써 봤을 때 새벽에 알림 때문에 한 번 켜졌다가 30초 뒤 다시 꺼졌습니다. 막으려면 시스템 설정의 알림에서 디스플레이가 잠자기 상태일 때 알림을 끄세요.
+- 하룻밤(약 8시간) 써 봤을 때 새벽에 맥의 보안 알림 때문에 한 번 켜졌다가 30초 뒤 다시 꺼졌습니다. 일반 알림은 시스템 설정의 알림에서 디스플레이가 잠자기 상태일 때를 끄면 되지만, 보안 알림은 그래도 화면을 켤 수 있습니다.
 - 끈 직후 손이 마우스에 스쳐 화면이 켜지던 문제는 고쳤지만, 고친 버전으로 밤을 보내 보지는 않았습니다.
 - 화면이 꺼진 뒤 잠기는 시간은 맥의 잠금 화면 설정을 따릅니다. 앱이 바꾸지 않습니다.
 - 모니터와 맥의 전원 불빛은 끄지 못합니다.
@@ -64,7 +64,7 @@ I leave my Mac mini running overnight and sleep in the same room, and I got tire
 
 Requires macOS 13+ and Xcode. Build it with `bash scripts/build.sh --shortcut`. The interface is in Korean for now.
 
-Known issue: in one full-night test (about 8 hours) a notification turned the display on once, and the app turned it off again 30 seconds later.
+Known issue: in one full-night test (about 8 hours) a macOS security notification turned the display on once, and the app turned it off again 30 seconds later.
 
 ## 개발
 
