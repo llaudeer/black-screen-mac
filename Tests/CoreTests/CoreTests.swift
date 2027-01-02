@@ -198,9 +198,28 @@ final class NightTests: XCTestCase {
         XCTAssertEqual(pmsetCount, 2); XCTAssertEqual(night.resleeps, 1)
     }
     func testBumpGivesTimeToReadThenSleeps() {
-        night.begin(hours: 8, mode: .sleep)
-        XCTAssertEqual(night.displayWoke(idleSeconds: 0.1), .checkAgain(after: 30))
+        night.begin(hours: 8, mode: .sleep, now: t0)
+        XCTAssertEqual(night.displayWoke(idleSeconds: 0.1, now: t0 + 60), .checkAgain(after: 30))
         XCTAssertEqual(night.check(idleSeconds: 30, locked: false), .resleep)
+    }
+    // 1월 2일 기록: 끄자마자 손이 스쳐 켜졌고, 유예 시간 안이라 macOS가 0.3초 만에 잠금을 풀었다
+    func testTouchRightAfterSleepIsTurnedOffQuickly() {
+        night.begin(hours: 8, mode: .sleep, now: t0)
+        XCTAssertEqual(night.displayWoke(idleSeconds: 5, now: t0 + 2), .checkAgain(after: 3))
+        XCTAssertFalse(night.unlockedByPerson(now: t0 + 2.3))
+        XCTAssertEqual(night.check(idleSeconds: 8, locked: false, now: t0 + 5), .resleep)
+        XCTAssertTrue(night.isCovered); XCTAssertEqual(pmsetCount, 2)
+    }
+    func testPasswordMeansPerson() {
+        night.begin(hours: 8, mode: .sleep, now: t0)
+        XCTAssertFalse(night.unlockedByPerson(now: t0 + 1)) // 켜졌다는 알림보다 잠금 해제가 먼저 온 경우
+        _ = night.displayWoke(idleSeconds: 0, now: t0 + 30000)
+        XCTAssertFalse(night.unlockedByPerson(now: t0 + 30000.3))
+        XCTAssertTrue(night.unlockedByPerson(now: t0 + 30005))
+    }
+    func testUnlockInBlackModeIsAlwaysPerson() {
+        night.begin(hours: 8, mode: .black, now: t0)
+        XCTAssertTrue(night.unlockedByPerson(now: t0 + 1))
     }
     func testPostponesWhileTypingButNotForever() {
         night.begin(hours: 8, mode: .sleep); _ = night.displayWoke(idleSeconds: 0)
