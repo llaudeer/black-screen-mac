@@ -130,18 +130,14 @@ struct PanelView: View {
     }
 
     private var wakeHelp: some View {
-        HStack(spacing: 6) {
-            Text("다시 켤 때는 마우스를 움직이고")
-            Text("esc").font(.system(size: 11, weight: .semibold, design: .rounded)).foregroundStyle(Look.text)
-                .padding(.horizontal, 7).padding(.vertical, 3)
-                .background(Look.card, in: RoundedRectangle(cornerRadius: 5))
-                .overlay(RoundedRectangle(cornerRadius: 5).stroke(Color.white.opacity(0.2)))
+        VStack(spacing: 4) {
+            Text("다시 켤 때는 마우스를 움직이고 클릭").foregroundStyle(Look.text)
+            Text("잠금 화면이 나오면 암호를 넣으세요. esc를 누르면 다시 꺼집니다.").foregroundStyle(Look.soft)
         }
-        .font(.callout).foregroundStyle(Look.soft)
+        .font(.callout)
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }
-
 }
 
 private func round(_ icon: String, _ label: String, _ enabled: Bool = true, _ action: @escaping () -> Void) -> some View {

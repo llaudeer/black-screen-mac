@@ -31,7 +31,7 @@ if let action = options.schedule {
 
 if options.dryRun && !options.ui {
     let night = Night(runner: runner)
-    night.showCover = { print("[dry-run] 검은 덮개 표시 (#000, 커서 숨김, Esc로 걷기, 실제 모니터만)") }
+    night.showCover = { print("[dry-run] 검은 덮개 표시 (#000, 커서 숨김, 클릭으로 걷기, 실제 모니터만)") }
     night.begin(hours: options.hours ?? App.savedHours, mode: options.black ? .black : .sleep)
     print("[dry-run] 끝. 위 명령은 하나도 실행하지 않았습니다.")
     exit(0)

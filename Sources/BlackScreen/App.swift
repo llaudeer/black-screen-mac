@@ -189,8 +189,8 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, ObservableOb
         }
     }
 
-    /// 비밀번호를 풀었다면 사람이다
-    @objc private func unlocked() { lift("잠금 해제") }
+    /// 암호를 넣었다면 사람이다
+    @objc private func unlocked() { if night.unlockedByPerson() { lift("잠금 해제") } }
 
     private func lift(_ reason: String) {
         guard night.isCovered else { return }
@@ -217,7 +217,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate, ObservableOb
         }
         let ids = Displays.toCover(screens.map(\.0))
         covers = screens.filter { ids.contains($0.0) }.map { _, s in
-            let w = CoverWindow(frame: s.frame, hint: "Esc를 누르면 화면이 돌아옵니다\n그대로 두면 다시 깜깜해집니다")
+            let w = CoverWindow(frame: s.frame, hint: "클릭하면 화면이 돌아옵니다\n그대로 두면 다시 깜깜해집니다")
             w.onLift = { [weak self] in self?.lift($0) }
             w.onHint = { [weak self] in self?.focusCover() }
             w.orderFrontRegardless()
