@@ -1,11 +1,12 @@
 import AppKit
 
 /// 순수 #000 전체화면 덮개. 평소에는 아무것도 그리지 않는다.
-/// 마우스를 움직이거나 다른 키를 누르면 어두운 안내가 4초 보인다.
-/// Esc, 또는 안내가 보이는 동안의 클릭으로 걷는다. (다른 앱이 앞에 있어 Esc가 안 올 때도 클릭은 온다)
+/// 마우스를 움직이거나 다른 키를 누르면 어두운 안내가 8초 보인다.
+/// 안내가 보이는 동안 클릭하면 걷는다. Esc도 되지만 안내하지 않는다.
+/// 잠금 화면에서 Esc는 "화면 다시 끄기"라서, Esc를 누르라고 하면 켜지던 화면이 도로 꺼진다.
 public final class CoverWindow: NSWindow {
     public var onLift: (String) -> Void = { _ in }
-    /// 안내가 새로 뜰 때. 바로 이어질 Esc를 받도록 포커스를 가져오는 데 쓴다.
+    /// 안내가 새로 뜰 때. 바로 이어질 클릭이나 Esc를 받도록 포커스를 가져오는 데 쓴다.
     public var onHint: () -> Void = {}
     public let hint = NSTextField(labelWithString: "")
 
@@ -42,7 +43,7 @@ public final class CoverWindow: NSWindow {
     func showHint() {
         if hint.isHidden { hint.isHidden = false; onHint() }
         NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(hideHint), object: nil)
-        perform(#selector(hideHint), with: nil, afterDelay: 4)
+        perform(#selector(hideHint), with: nil, afterDelay: 8)
     }
     @objc func hideHint() { hint.isHidden = true }
 }

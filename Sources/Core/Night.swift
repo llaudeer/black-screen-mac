@@ -7,7 +7,7 @@ public enum WakeAction: Equatable { case none, checkAgain(after: Double), reslee
 ///
 /// 두 가지가 따로 움직인다.
 /// - 잠자기 방지(endsAt): 시간이 다 되거나 사용자가 끝낼 때까지
-/// - 덮개(isCovered): 사람이 Esc 등으로 걷을 때까지. 시간이 다 돼도, 화면이 저절로 켜져도 그대로다.
+/// - 덮개(isCovered): 사람이 클릭 등으로 걷을 때까지. 시간이 다 돼도, 화면이 저절로 켜져도 그대로다.
 public final class Night {
     public private(set) var endsAt: Date?
     public private(set) var isCovered = false
@@ -26,6 +26,8 @@ public final class Night {
     private var generation = 0
     private var postponed = 0
     private var recent: [Date] = []
+    private var sleptAt = Date.distantPast
+    private var wokeAt: Date?
 
     public init(runner: Runner, pid: Int32 = getpid()) { self.runner = runner; self.pid = pid }
 
@@ -38,7 +40,7 @@ public final class Night {
         resleeps = 0; recent = []; postponed = 0
         log("시작: \(hours)시간, \(mode == .sleep ? "화면 끄기" : "검은 창")")
         cover()
-        if mode == .sleep { sleepDisplay() }
+        if mode == .sleep { sleepDisplay(now: now) }
         onChange()
         return true
     }
@@ -65,11 +67,21 @@ public final class Night {
     // MARK: 화면이 켜졌을 때
 
     /// 처음 확인까지 기다릴 시간. 아무도 안 건드렸으면 거의 바로, 건드렸으면 안내를 읽을 시간을 준다.
-    public func displayWoke(idleSeconds: Double) -> WakeAction {
+    /// 끈 지 10초 안에 켜졌으면 버튼을 누른 손이 마우스나 키보드에 스친 것으로 보고 바로 다시 끈다.
+    public func displayWoke(idleSeconds: Double, now: Date = Date()) -> WakeAction {
         guard isCovered, mode == .sleep else { return .none }
         postponed = 0
+        wokeAt = now
         log("화면 켜짐: 마지막 입력 \(Int(idleSeconds))초 전")
-        return .checkAgain(after: idleSeconds > 10 ? 3 : 30)
+        return .checkAgain(after: idleSeconds > 10 || now.timeIntervalSince(sleptAt) < 10 ? 3 : 30)
+    }
+
+    /// 잠금이 풀렸을 때 사람이 암호를 넣은 것인지. macOS는 암호를 묻기 전 유예 시간(보통 5분) 안에
+    /// 화면이 켜지면 스스로 잠금을 푼다(실측 0.3초). 그것을 사람으로 보면 덮개가 걷히고 다시 안 꺼진다.
+    public func unlockedByPerson(now: Date = Date()) -> Bool {
+        guard mode == .sleep else { return true }
+        guard let wokeAt else { return false }
+        return now.timeIntervalSince(wokeAt) >= 1.5
     }
 
     /// 덮개를 안 걷었으면 다시 끈다. 입력 중이면 5초씩, 최대 2분 미룬다.
@@ -112,6 +124,7 @@ public final class Night {
     }
 
     private func sleepDisplay(now: Date = Date()) {
+        sleptAt = now; wokeAt = nil
         if runner.run(Commands.displaySleep) != 0 { displayDidNotSleep(now: now) }
     }
 

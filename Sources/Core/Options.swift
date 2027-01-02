@@ -19,7 +19,7 @@ public struct Options: Equatable {
     사용법: BlackScreen [옵션]
       (옵션 없음)            메인 메뉴를 엽니다. 누르기 전에는 꺼지지 않습니다
       --hours N              잠자기를 막을 시간 (0.5~24, 기본 8)
-      --black                바로 5초를 센 뒤 검은 창으로 덮기 (Esc로 걷기)
+      --black                바로 5초를 센 뒤 검은 창으로 덮기 (클릭으로 걷기)
       --now                  메뉴를 건너뛰고 바로 5초를 센 뒤 화면 끄기
       --schedule HH:MM       매일 그 시각에 자동 실행
       --schedule off|status  자동 실행 끄기 / 상태 보기
