@@ -15,7 +15,7 @@ Turn the monitor off at night while your Mac keeps working.
 - **저절로 켜지면 다시 끄기**: 자는 동안 화면이 혼자 켜지면 검은 덮개로 가리고 다시 끕니다.
 - **검은 창으로 덮기**: 모니터가 안 꺼지는 환경이면 까맣게 덮습니다.
 - **매일 자동으로 끄기**: 시각을 정해 두면 창이 뜨고, 1분 안에 취소하지 않으면 꺼집니다.
-- **돌아오기**: 마우스를 움직이고 `Esc`. 화면만 돌아오고 하던 일은 계속됩니다.
+- **돌아오기**: 마우스를 움직이고 클릭. 화면만 돌아오고 하던 일은 계속됩니다. 맥이 잠겼다면 암호를 넣으세요. 잠금 화면에서 `Esc`를 누르면 맥이 화면을 다시 끕니다.
 
 계정, 광고, 네트워크 통신이 없습니다.
 
@@ -43,8 +43,9 @@ bash scripts/build.sh --shortcut
 
 ## 아직 안 되는 것
 
-- 끈 직후 1~2초 만에 화면이 다시 켜진 일이 두 번 있었습니다. 원인을 찾는 중입니다.
-- 하룻밤 내내 꺼져 있는지는 아직 확인하지 못했습니다.
+- 하룻밤(약 8시간) 써 봤을 때 새벽에 알림 때문에 한 번 켜졌다가 30초 뒤 다시 꺼졌습니다. 막으려면 시스템 설정의 알림에서 디스플레이가 잠자기 상태일 때 알림을 끄세요.
+- 끈 직후 손이 마우스에 스쳐 화면이 켜지던 문제는 고쳤지만, 고친 버전으로 밤을 보내 보지는 않았습니다.
+- 화면이 꺼진 뒤 잠기는 시간은 맥의 잠금 화면 설정을 따릅니다. 앱이 바꾸지 않습니다.
 - 모니터와 맥의 전원 불빛은 끄지 못합니다.
 - 화면을 보고 클릭하는 자동화가 꺼진 화면에서도 도는지는 확인하지 않았습니다.
 
@@ -58,13 +59,13 @@ I leave my Mac mini running overnight and sleep in the same room, and I got tire
 - If the display wakes up by itself, it covers the screen in black and turns it off again
 - Falls back to a full-screen black cover when the display will not turn off
 - Optional daily schedule with a one-minute cancel window
-- Move the mouse and press `Esc` to come back; your work keeps running
+- Move the mouse and click to come back; your work keeps running. If your Mac is locked, type your password (on the lock screen, `Esc` turns the display off again)
 - No account, no ads, no network access
 
 Requires macOS 13+ and Xcode. Build it with `bash scripts/build.sh --shortcut`. The interface is in Korean for now.
 
-Known issue: in two early tests the display came back on within 1–2 seconds. I am still looking into it, and a full night has not been verified yet.
+Known issue: in one full-night test (about 8 hours) a notification turned the display on once, and the app turned it off again 30 seconds later.
 
 ## 개발
 
-`swift test`로 테스트 47개를 돌립니다. 전체 옵션은 `--help`. 기획과 사용은 사람이, 구현은 Claude Code로 했습니다.
+`swift test`로 테스트 50개를 돌립니다. 전체 옵션은 `--help`. 기획과 사용은 사람이, 구현은 Claude Code로 했습니다.
